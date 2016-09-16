@@ -1,3 +1,5 @@
+[[TOC]]
+
 Alfred allows for extending him via lua
 to add a new lua module, simply add a new .lua file in the modules directory.
 
