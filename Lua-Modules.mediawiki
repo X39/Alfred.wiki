@@ -1,0 +1,135 @@
+Alfred allows for extending him via lua<br />
+to add a new lua module, simply add a new .lua file in the modules directory.
+
+
+-----
+
+= Default table =
+
+All functions are located in the <code>alfred</code> table.
+
+== registerRaw ==
+
+=== Arguments ===
+
+<ol>
+<li><p>'''FUNCTION''' Function to call when a message is received.<br />
+function will receive following argument set:<br />
+<code>content:string, receiver:string, sender:string, kind:string</code></p>
+=== Result ===
+
+<p>'''NIL'''</p>
+=== Examples ===
+</li></ol>
+
+* <code>alfred.registerraw(function(c, recv, send, kind) print(c) end);</code>
+
+== registerMsg ==
+
+=== Arguments ===
+
+# '''FUNCTION''' Function to call when a message is received.<br />
+function will receive following argument set:<br />
+<code>content:string, receiver:string, sender:string, kind:string</code><br />
+additionally, the function will receive all parameters you requested in formatprovider
+# '''STRING''' Name of the command
+# '''STRING''' Arg-Format of this command.<br />
+Each argument has to be terminated with a <code>;</code>.
+
+* Required Argument: <code>ARGNAME;</code>
+* Optional Argument: <code>ARGNAME=DEFUALT;</code>
+
+<ol>
+<li>'''BOOLEAN''' Determines wether this command requires you to be an authorized user.</li>
+<li><p>'''BOOLEAN''' Determines wether this command is only available via direct messages.</p>
+=== Result ===
+
+<p>'''NIL'''</p>
+=== Examples ===
+</li></ol>
+
+* <code>alfred.registerMsg(function(c, recv, send, kind, arg1) print(arg1) end, &quot;roll&quot;, &quot;from=0;to=30000;&quot;, false, false);</code>
+
+== sendPrivMsg ==
+
+=== Arguments ===
+
+<ol>
+<li>'''STRING''' Message to send.</li>
+<li><p>'''STRING''' Receiver of this message. Receiver can be a channel, a fuly qualified nick or a nick.</p>
+=== Result ===
+
+<p>'''NIL'''</p>
+=== Examples ===
+</li></ol>
+
+* <code>alfred.sendPrivMsg(&quot;hello there&quot;, &quot;X39&quot;);</code>
+* <code>alfred.sendPrivMsg(&quot;hello there&quot;, &quot;jenny!~foo.vaderphone.ip-pool.doop&quot;);</code>
+* <code>alfred.sendPrivMsg(&quot;hello there&quot;, &quot;#foobar&quot;);</code>
+
+== respond ==
+
+=== Arguments ===
+
+<ol>
+<li>'''STRING''' Message to send.</li>
+<li>'''STRING''' Receiver of this message. Should be registermsg or registerraw receiver arg.</li>
+<li><p>'''STRING''' Sender of this message. Should be registermsg or registerraw sender arg.</p>
+=== Result ===
+
+<p>'''NIL'''</p>
+=== Examples ===
+</li></ol>
+
+* <code>alfred.respond(&quot;hello there&quot;, recv, sender);</code>
+* <code>alfred.respond(&quot;hello there&quot;, &quot;#foobar&quot;, &quot;jenny!~foo.vaderphone.ip-pool.doop&quot;);</code>
+
+== getRandomResponse ==
+
+=== Arguments ===
+
+<ol>
+<li><p>'''STRING''' response available in config.xml file.</p>
+=== Result ===
+
+<p>'''STRING''' either invalid arg string or a random response as entered in config.xml</p>
+=== Examples ===
+</li></ol>
+
+* <code>alfred.getRandomResponse(&quot;error&quot;);</code>
+* <code>alfred.getRandomResponse(&quot;unknown&quot;);</code>
+
+== setChannelVar ==
+
+=== Arguments ===
+
+<ol>
+<li>'''STRING''' Fully qualified channel name (always starts with <code>#</code>).</li>
+<li>'''STRING''' Namespace. Users are automatically managed by using their fully qualified username (discarded when user PARTs).</li>
+<li>'''STRING''' Variable name to use.</li>
+<li><p>'''STRING''' Value to put.</p>
+=== Result ===
+
+<p>'''NIL'''</p>
+=== Examples ===
+</li></ol>
+
+* <code>alfred.setChannelVar(&quot;#foo&quot;, &quot;bar&quot;, &quot;varname&quot;, &quot;something&quot;);</code>
+* <code>alfred.setChannelVar(&quot;#foo&quot;, &quot;jenny!~foo.vaderphone.ip-pool.doop&quot;, &quot;varname&quot;, &quot;something&quot;);</code>
+
+== getChannelVar ==
+
+=== Arguments ===
+
+<ol>
+<li>'''STRING''' Fully qualified channel name (always starts with <code>#</code>).</li>
+<li>'''STRING''' Namespace. Users are automatically managed by using their fully qualified username (discarded when user PARTs).</li>
+<li><p>'''STRING''' Variable name to use.</p>
+=== Result ===
+
+<p>'''STRING''' Value in given slot or '''NIL''' if there was no value at given slot.</p>
+=== Examples ===
+</li></ol>
+
+* <code>alfred.getChannelVar(&quot;#foo&quot;, &quot;bar&quot;, &quot;varname&quot;, &quot;something&quot;);</code>
+* <code>alfred.getChannelVar(&quot;#foo&quot;, &quot;jenny!~foo.vaderphone.ip-pool.doop&quot;, &quot;varname&quot;, &quot;something&quot;);</code>
