@@ -106,3 +106,11 @@ All functions are located in the `alfred` table.
 > ### Examples
 > * `alfred.getChannelVar("#foo", "bar", "varname", "something");`
 > * `alfred.getChannelVar("#foo", "jenny!~foo.vaderphone.ip-pool.doop", "varname", "something");`
+
+## getChannelVar
+> ### Arguments
+> 
+> ### Result
+> **TABLE** Table containing all channels the bot currently is joined to
+> ### Examples
+> * `alfred.getChannelList();`
