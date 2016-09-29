@@ -18,9 +18,9 @@ All functions are located in the `alfred` table.
 > ### Examples
 > * `alfred.registerraw(function(c, recv, send, kind) print(c) end);`
 
-## registerMsg
+## registerCmd
 > ### Arguments
-> 1. **FUNCTION** Function to call when a message is received.
+> 1. **FUNCTION** Function to call when a command is used.
 >   function will receive following argument set:
 >   `content:string, receiver:string, sender:string, kind:string`
 >   additionally, the function will receive all parameters you requested in formatprovider
@@ -35,7 +35,18 @@ All functions are located in the `alfred` table.
 > ### Result
 > **NIL**
 > ### Examples
-> * `alfred.registerMsg(function(c, recv, send, kind, arg1) print(arg1) end, "roll", "from=0;to=30000;", false, false);`
+> * `alfred.registerCmd(function(c, recv, send, kind, arg1) print(arg1) end, "roll", "text=foo;", false, false);`
+
+## registerMsg
+> ### Arguments
+> 1. **FUNCTION** Function to call when a message is received.
+>   function will receive following argument set:
+>   `content:string, receiver:string, sender:string`
+> 
+> ### Result
+> **NIL**
+> ### Examples
+> * `alfred.registerMsg(function(c, recv, send) print(c) end);`
 
 ## sendPrivMsg
 > ### Arguments
